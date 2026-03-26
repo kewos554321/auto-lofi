@@ -1,0 +1,6 @@
+modal
+httpx
+PyJWT
+python-dotenv
+pyyaml
+static-ffmpeg

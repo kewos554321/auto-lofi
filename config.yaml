@@ -1,0 +1,76 @@
+kling:
+  api_key: ""             # 覆寫: KLING_API_KEY env
+  api_secret: ""          # 覆寫: KLING_API_SECRET env
+  model: kling-v1-6
+  mode: std               # std or pro
+  clip_duration: 10       # 每段秒數 (5 or 10)
+  aspect_ratio: "16:9"
+  poll_interval: 10
+  poll_timeout: 600
+
+modal:
+  gpu: A10G
+  timeout: 900
+  app_name: auto-lofi-pipeline
+  volume_name: acestep-weights
+
+music:
+  track_duration: 240.0   # 每首音樂秒數（4 分鐘）
+  default_num_tracks: 3
+  infer_step: 60          # 提高步數 → 更乾淨（原本 27 太低）
+  guidance_scale: 7.5     # 降低 → 減少失真（原本 15.0 太高）
+
+video:
+  target_duration: 1800   # 最終影片秒數（30 分鐘）
+  audio_bitrate: "192k"
+
+paths:
+  output_dir: output
+  tmp_dir: tmp
+  log_file: logs/auto-lofi.log
+
+# 靜態圖 prompt（文字 → 圖，決定畫面構圖與風格）
+video_prompt: >
+  Studio Ghibli style anime illustration, an adorable fluffy orange cat
+  sitting on a wooden chair playing an acoustic guitar,
+  cozy rainy night bedroom, warm glowing desk lamp, bookshelf in background,
+  rain droplets on the window, soft golden light, detailed background,
+  high quality anime key visual, warm pastel color palette, peaceful lofi atmosphere
+
+# 動作 prompt（圖 → 影片，只描述動作）
+video_motion_prompt: >
+  the cat gently strums the guitar strings with one paw, subtle finger movement only,
+  everything else completely still, no camera movement
+
+video_negative_prompt: >
+  people, humans, text, watermark, ugly, deformed, low quality, blurry,
+  chibi, grotesque, scary, weird anatomy, extra limbs,
+  zoom in, zoom out, dolly, push in, pull back, camera movement,
+  3D render, CGI, multiple scenes, scene transition, cut, flash
+
+music_prompts:
+  - prompt: >
+      lo-fi hip hop, fingerstyle acoustic guitar, warm and mellow,
+      jazzy chords, clean audio, relaxing study music,
+      72 bpm, no vocals, emotional and nostalgic, vinyl texture
+    seed: 42
+  - prompt: >
+      lo-fi chill beats, soft piano with acoustic guitar, rainy day vibes,
+      cozy bedroom recording, slow 68 bpm, no vocals,
+      warm tape saturation, dreamy reverb
+    seed: 123
+  - prompt: >
+      lo-fi jazz guitar, late night cafe atmosphere, mellow fingerpicking,
+      78 bpm, no vocals, vintage vinyl feel, light brush drums,
+      contrabass undertone, melancholic and smooth
+    seed: 777
+  - prompt: >
+      lo-fi acoustic guitar, sunrise morning vibes, gentle arpeggios,
+      peaceful and uplifting, 70 bpm, no vocals, birdsong ambience,
+      warm golden tone, soft reverb tail
+    seed: 999
+  - prompt: >
+      lo-fi hip hop, rhodes electric piano and nylon guitar,
+      nostalgic and cinematic, 75 bpm, no vocals, cassette hiss,
+      smooth jazzy progression, chill evening mood
+    seed: 2024
